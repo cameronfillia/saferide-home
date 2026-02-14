@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SafeRide Home — After-School Rides for $10/week</title>
+  <meta name="description" content="Reliable after-school rides for kids. Simple pricing: $10/week. Safety-first pickup and drop-off." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111b31;
+      --text:#eaf0ff;
+      --muted:#b9c5e6;
+      --accent:#4fd1c5;
+      --accent2:#7aa7ff;
+      --danger:#ff6b6b;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1100px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% 0%, rgba(122,167,255,.18), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(79,209,197,.16), transparent 55%),
+        linear-gradient(180deg, #060a14 0%, var(--bg) 60%, #060a14 100%);
+      line-height:1.45;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px;}
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(6,10,20,.55);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; text-decoration:none}
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 30px rgba(79,209,197,.22);
+    }
+    .brand strong{letter-spacing:.2px}
+    .navlinks{display:flex; gap:14px; flex-wrap:wrap}
+    .navlinks a{
+      text-decoration:none;
+      font-size:14px;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:12px;
+    }
+    .navlinks a:hover{background: rgba(255,255,255,.06); color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      border:0; cursor:pointer;
+      padding:12px 16px;
+      border-radius:14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#071020;
+      font-weight:800;
+      box-shadow: 0 14px 40px rgba(79,209,197,.20);
+      text-decoration:none;
+    }
+    .btn.secondary{
+      background: rgba(255,255,255,.08);
+      color:var(--text);
+      box-shadow:none;
+      border:1px solid rgba(255,255,255,.12);
+      font-weight:700;
+    }
+
+    /* Hero */
+    .hero{padding:44px 0 20px;}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.25fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+      header{position:relative}
+    }
+    .card{
+      background: rgba(17,27,49,.65);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .heroCard{padding:26px}
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(79,209,197,.12);
+      border:1px solid rgba(79,209,197,.24);
+      color: var(--text);
+      font-weight:700;
+      font-size:13px;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(30px, 3.7vw, 52px);
+      line-height:1.05;
+      letter-spacing:-.8px;
+    }
+    .lead{color:var(--muted); font-size: 16px; max-width: 60ch}
+    .heroActions{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .badges{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    .badge{
+      font-size:13px; color:var(--muted);
+      padding:8px 10px; border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+
+    /* Pricing sidebar */
+    .priceCard{padding:22px; display:flex; flex-direction:column; gap:14px}
+    .priceTop{display:flex; align-items:flex-start; justify-content:space-between; gap:14px}
+    .price{
+      font-size: 46px; font-weight:900; letter-spacing:-1px;
+      line-height:1;
+    }
+    .price small{font-size:16px; color:var(--muted); font-weight:700}
+    .fine{color:var(--muted); font-size:13px}
+    .list{margin:0; padding-left:18px; color:var(--muted)}
+    .list li{margin:8px 0}
+    .pill{
+      display:inline-block;
+      padding:7px 10px;
+      border-radius:999px;
+      background: rgba(122,167,255,.12);
+      border:1px solid rgba(122,167,255,.24);
+      color: var(--text);
+      font-weight:700;
+      font-size:13px;
+    }
+
+    /* Sections */
+    section{padding:26px 0}
+    .sectionTitle{font-size:22px; margin:0 0 10px}
+    .sectionDesc{margin:0 0 14px; color:var(--muted)}
+    .cols3{
+      display:grid; gap:14px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 900px){ .cols3{grid-template-columns:1fr} }
+    .mini{padding:18px}
+    .mini h3{margin:0 0 8px; font-size:16px}
+    .mini p{margin:0; color:var(--muted); font-size:14px}
+
+    /* Forms */
+    form{display:grid; gap:12px}
+    .field{display:grid; gap:6px}
+    label{font-size:13px; color:var(--muted); font-weight:700}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(6,10,20,.55);
+      color: var(--text);
+      outline:none;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(79,209,197,.45);
+      box-shadow: 0 0 0 4px rgba(79,209,197,.12);
+    }
+    .row2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    @media (max-width: 600px){ .row2{grid-template-columns:1fr} }
+    .notice{
+      padding:12px 14px;
+      border-radius:14px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      font-size:13px;
+    }
+    .danger{
+      border-color: rgba(255,107,107,.25);
+      background: rgba(255,107,107,.08);
+    }
+
+    /* Footer */
+    footer{
+      padding:30px 0 40px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,.08);
+      margin-top: 26px;
+      font-size:13px;
+    }
+    .footerGrid{
+      display:grid; gap:12px;
+      grid-template-columns: 1.2fr .8fr;
+    }
+    @media (max-width: 900px){ .footerGrid{grid-template-columns:1fr} }
+    .smallLinks a{color:var(--muted); text-decoration:none; margin-right:12px}
+    .smallLinks a:hover{color:var(--text); text-decoration:underline}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <strong>SafeRide Home</strong><br>
+          <span style="font-size:12px;color:var(--muted);font-weight:700;">After-school rides • $10/week</span>
+        </div>
+      </a>
+
+      <nav class="navlinks" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#safety">Safety</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#signup">Sign up</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a class="btn" href="#signup">Request a Spot</a>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="grid">
+        <div class="card heroCard">
+          <span class="kicker">✅ Simple • Reliable • Family-friendly</span>
+          <h1>Bring kids home from school—<br>for <span style="color:var(--accent)">$10/week</span>.</h1>
+          <p class="lead">
+            SafeRide Home is a simple after-school ride service for families who need a consistent pickup-to-home option.
+            One flat weekly price, clear communication, and safety-first handoffs.
+          </p>
+
+          <div class="heroActions">
+            <a class="btn" href="#signup">Sign Up / Request Pickup</a>
+            <a class="btn secondary" href="#how">See how it works</a>
+          </div>
+
+          <div class="badges" aria-label="Highlights">
+            <span class="badge">📍 Local routes</span>
+            <span class="badge">🕒 Consistent schedule</span>
+            <span class="badge">🔐 Verified pickup list</span>
+            <span class="badge">📲 Text updates</span>
+          </div>
+        </div>
+
+        <aside class="card priceCard" id="pricing">
+          <div class="priceTop">
+            <div>
+              <div class="pill">Intro Price</div>
+              <div class="price">$10 <small>/ week</small></div>
+              <div class="fine">Per student • Limited spots • Local schools only</div>
+            </div>
+          </div>
+
+          <div class="notice">
+            <strong>What’s included:</strong>
+            <ul class="list">
+              <li>After-school pickup at dismissal time</li>
+              <li>Drop-off at home (or approved address)</li>
+              <li>Text update when picked up + when dropped off</li>
+              <li>Approved pickup list + drop-off instructions</li>
+            </ul>
+          </div>
+
+          <div class="notice danger">
+            <strong>Important:</strong> You must add the driver/service to your school’s approved pickup list (if required).
+            Families must provide emergency contacts and written permissions.
+          </div>
+
+          <a class="btn" href="#signup">Get Started</a>
+          <div class="fine">Questions? Scroll to FAQ or contact below.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2 class="sectionTitle">How it works</h2>
+      <p class="sectionDesc">A simple process designed for consistency and peace of mind.</p>
+
+      <div class="cols3">
+        <div class="card mini">
+          <h3>1) Request a spot</h3>
+          <p>Fill out the form with your school, address, dismissal time, and emergency contacts.</p>
+        </div>
+        <div class="card mini">
+          <h3>2) Confirm approval</h3>
+          <p>We confirm route fit, pickup authorization, and drop-off instructions before your start date.</p>
+        </div>
+        <div class="card mini">
+          <h3>3) Daily ride + updates</h3>
+          <p>Pick up at dismissal, then text updates at pickup and drop-off so you’re always in the loop.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety">
+      <h2 class="sectionTitle">Safety comes first</h2>
+      <p class="sectionDesc">Use this section to reflect your real safety standards (background checks, insurance, etc.).</p>
+
+      <div class="cols3">
+        <div class="card mini">
+          <h3>Verified handoffs</h3>
+          <p>We only release students to the approved drop-off contact/location provided in writing.</p>
+        </div>
+        <div class="card mini">
+          <h3>Clear communication</h3>
+          <p>Text updates at pickup + drop-off, plus notifications for delays or schedule changes.</p>
+        </div>
+        <div class="card mini">
+          <h3>Rules & permissions</h3>
+          <p>Parents/guardians provide school pickup authorization, emergency contacts, and medical notes if needed.</p>
+        </div>
+      </div>
+
+      <div class="notice" style="margin-top:14px;">
+        <strong>Suggested add-ons (optional):</strong> background check statement, proof of insurance, vehicle details,
+        child-seat policy (if applicable), and a written service agreement.
+      </div>
+    </section>
+
+    <section id="signup">
+      <h2 class="sectionTitle">Request pickup</h2>
+      <p class="sectionDesc">This form can email you using FormSubmit (free) or you can connect it to your own backend.</p>
+
+      <!--
+        OPTION A (EASIEST): FormSubmit emails you the form.
+        1) Replace YOUR_EMAIL@example.com with your email
+        2) Works on any static website
+        Docs: https://formsubmit.co/ (you can look it up)
+      -->
+      <div class="grid" style="grid-template-columns:1fr 1fr;">
+        <div class="card" style="padding:18px;">
+          <form id="leadForm" action="https://formsubmit.co/YOUR_EMAIL@example.com" method="POST">
+            <input type="hidden" name="_subject" value="New SafeRide Home Signup Request" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_next" value="#thanks" />
+
+            <div class="row2">
+              <div class="field">
+                <label for="parentName">Parent/Guardian Name</label>
+                <input id="parentName" name="Parent Name" placeholder="Full name" required />
+              </div>
+              <div class="field">
+                <label for="phone">Mobile Number (texts)</label>
+                <input id="phone" name="Phone" placeholder="(555) 555-5555" required />
+              </div>
+            </div>
+
+            <div class="row2">
+              <div class="field">
+                <label for="studentName">Student Name</label>
+                <input id="studentName" name="Student Name" placeholder="Full name" required />
+              </div>
+              <div class="field">
+                <label for="grade">Grade</label>
+                <input id="grade" name="Grade" placeholder="e.g., 3rd" />
+              </div>
+            </div>
+
+            <div class="row2">
+              <div class="field">
+                <label for="school">School</label>
+                <input id="school" name="School" placeholder="School name" required />
+              </div>
+              <div class="field">
+                <label for="dismissal">Dismissal Time</label>
+                <input id="dismissal" name="Dismissal Time" placeholder="e.g., 3:15 PM" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="address">Drop-off Address</label>
+              <input id="address" name="Drop-off Address" placeholder="Street, City" required />
+            </div>
+
+            <div class="row2">
+              <div class="field">
+                <label for="days">Pickup Days</label>
+                <select id="days" name="Pickup Days" required>
+                  <option value="">Select…</option>
+                  <option>Mon–Fri</option>
+                  <option>Mon/Wed/Fri</option>
+                  <option>Tue/Thu</option>
+                  <option>Custom (notes)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="start">Preferred Start Date</label>
+                <input id="start" name="Start Date" placeholder="MM/DD/YYYY" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="notes">Notes (allergies, who can receive, gate code, etc.)</label>
+              <textarea id="notes" name="Notes" rows="4" placeholder="Add any important details…"></textarea>
+            </div>
+
+            <div class="notice">
+              By submitting, you confirm you are the student’s parent/guardian and will provide any required
+              school pickup authorization and written permissions.
+            </div>
+
+            <button class="btn" type="submit">Submit Request</button>
+            <div class="fine">Tip: replace <code>YOUR_EMAIL@example.com</code> in the form action.</div>
+          </form>
+        </div>
+
+        <div class="card" style="padding:18px;">
+          <h3 style="margin:0 0 10px;">What happens next?</h3>
+          <ol class="list">
+            <li>We confirm the route + schedule fit.</li>
+            <li>We share pickup/drop-off verification steps.</li>
+            <li>You add the driver/service to the school pickup list (if needed).</li>
+            <li>We confirm weekly payment and your start date.</li>
+          </ol>
+
+          <div class="notice" style="margin-top:14px;">
+            <strong>Contact:</strong><br>
+            Phone/Text: <span id="contactPhone">(555) 555-5555</span><br>
+            Email: <span id="contactEmail">saferide@example.com</span><br>
+            Service Area: <span id="serviceArea">Your City + nearby</span>
+          </div>
+
+          <div class="notice danger" style="margin-top:14px;">
+            <strong>Emergency:</strong> If you have an urgent safety concern, call 911 first.
+          </div>
+        </div>
+      </div>
+
+      <div id="thanks" class="notice" style="margin-top:14px;">
+        <strong>Thanks!</strong> If you updated the form email correctly, your request was sent. We’ll follow up soon.
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="sectionTitle">FAQ</h2>
+      <div class="cols3">
+        <div class="card mini">
+          <h3>Is it really $10/week?</h3>
+          <p>Yes—flat weekly price per student for standard local routes. If you need a custom route, we’ll confirm availability.</p>
+        </div>
+        <div class="card mini">
+          <h3>What schools do you serve?</h3>
+          <p>Local schools only. Put your school in the form and we’ll confirm if it’s on our route.</p>
+        </div>
+        <div class="card mini">
+          <h3>Who can receive my child at drop-off?</h3>
+          <p>Only the approved person(s) and location you provide in writing. Update your instructions anytime.</p>
+        </div>
+        <div class="card mini">
+          <h3>Do you provide car seats?</h3>
+          <p>Update this answer to match your policy. Many services require families to provide a labeled seat/booster if needed.</p>
+        </div>
+        <div class="card mini">
+          <h3>What if school dismisses early?</h3>
+          <p>We communicate schedule changes ahead of time. If there’s a last-minute change, we’ll text you.</p>
+        </div>
+        <div class="card mini">
+          <h3>How do payments work?</h3>
+          <p>Weekly payment (cash, card, or app—your choice). Add your preferred payment methods here.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footerGrid">
+        <div>
+          <strong>SafeRide Home</strong><br>
+          <span>After-school rides for families • $10/week</span><br><br>
+          <span class="fine">
+            Disclaimer: This website is a template. Update safety, insurance, licensing, and school-authorization details to match your real service and local requirements.
+          </span>
+        </div>
+        <div class="smallLinks">
+          <div style="margin-bottom:8px;"><strong>Quick links</strong></div>
+          <a href="#how">How it works</a>
+          <a href="#safety">Safety</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#signup">Sign up</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Quick customization: edit these values and they update the page.
+    const SETTINGS = {
+      phone: "(555) 555-5555",
+      email: "saferide@example.com",
+      area: "Your City + nearby"
+    };
+
+    document.getElementById("contactPhone").textContent = SETTINGS.phone;
+    document.getElementById("contactEmail").textContent = SETTINGS.email;
+    document.getElementById("serviceArea").textContent = SETTINGS.area;
+
+    // Smooth scroll for same-page nav
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener("click", e => {
+        const id = a.getAttribute("href");
+        const el = document.querySelector(id);
+        if(!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.pushState(null, "", id);
+      });
+    });
+  </script>
+</body>
+</html>
